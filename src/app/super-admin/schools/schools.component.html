@@ -1,0 +1,110 @@
+<div class="dashboard-wrapper">
+  <section class="content">
+    <!-- Header -->
+    <div class="content-header">
+      <h2>Schools</h2>
+      <div class="controls">
+        <input
+          type="search"
+          placeholder="Search schools..."
+          [(ngModel)]="searchTerm"
+          class="search-input"
+          aria-label="Search schools"
+        />
+        <button class="btn-add" (click)="openSchoolForm()">
+          Add School
+        </button>
+      </div>
+    </div>
+
+    <!-- Schools Table -->
+    <table class="users-table" aria-label="Schools list">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Location</th>
+          <th class="actions-col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let school of filteredSchools">
+          <td>{{ school.id }}</td>
+          <td>{{ school.name }}</td>
+          <td>{{ school.location }}</td>
+          <td class="actions-col">
+            <button
+              class="btn-icon edit-btn"
+              (click)="openSchoolForm(school)"
+              title="Edit school"
+            >
+              ✏️
+            </button>
+            <button
+              class="btn-icon delete-btn"
+              (click)="deleteSchool(school.id)"
+              title="Delete school"
+            >
+              🗑️
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="filteredSchools.length === 0">
+          <td colspan="4" class="no-data">No schools found.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Modal School Form -->
+    <div
+      class="modal-overlay"
+      *ngIf="showSchoolForm"
+      (click)="closeSchoolForm()"
+    >
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <h3>{{ editSchoolId === null ? 'Add School' : 'Edit School' }}</h3>
+        <form
+          (ngSubmit)="editSchoolId === null ? addSchool() : updateSchool()"
+          novalidate
+        >
+          <div class="form-group">
+            <label for="schoolName">School Name</label>
+            <input
+              id="schoolName"
+              name="schoolName"
+              type="text"
+              [(ngModel)]="newSchool.name"
+              placeholder="Enter school name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="location">Location</label>
+            <input
+              id="location"
+              name="location"
+              type="text"
+              [(ngModel)]="newSchool.location"
+              placeholder="Enter location"
+              required
+            />
+          </div>
+
+          <div class="form-buttons">
+            <button type="submit" class="btn-submit">
+              {{ editSchoolId === null ? 'Add School' : 'Update School' }}
+            </button>
+            <button
+              type="button"
+              class="btn-cancel"
+              (click)="closeSchoolForm()"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>

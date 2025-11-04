@@ -1,0 +1,38 @@
+<div class="report-container">
+  <h2 class="text-center">📊 Super Admin Reports Dashboard</h2>
+
+  <!-- Dropdown -->
+  <div class="dropdown-container">
+    <label for="reportSelect">Select Report:</label>
+    <select id="reportSelect" [(ngModel)]="selectedReport" (change)="selectReport(selectedReport)">
+      <option value="none" disabled selected>Select a report</option>
+      <option value="admissions">Student Admissions</option>
+      <option value="department">Department Distribution</option>
+      <option value="performance">Monthly Performance</option>
+      <option value="gender">Gender Ratio</option>
+      <option value="fees">Fees Collection</option>
+    </select>
+  </div>
+
+  <!-- Chart Display -->
+  <div class="chart-display" *ngIf="selectedReport !== 'none'">
+    <div class="chart-card">
+      <h3>{{ reports[selectedReport].title }}</h3>
+      <canvas
+        baseChart
+        [data]="reports[selectedReport].data"
+        [options]="chartOptions"
+        [type]="reports[selectedReport].type">
+      </canvas>
+    </div>
+
+    <!-- PDF Download Button -->
+    <div class="text-center mt-4">
+      <button class="btn-download" (click)="downloadPDF()">⬇️ Download Report as PDF</button>
+    </div>
+  </div>
+
+  <p class="text-center note" *ngIf="selectedReport === 'none'">
+    Please select a report type from the dropdown above to view details 📈
+  </p>
+</div>

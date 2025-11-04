@@ -1,0 +1,45 @@
+<div class="login-container">
+  <form class="login-form" (ngSubmit)="onLogin()" #loginForm="ngForm" novalidate>
+    <h2>Login</h2>
+
+    <div class="input-group" [ngClass]="{'error': usernameInput.invalid && usernameInput.touched}">
+      <input
+        type="text"
+        id="username"
+        name="username"
+        required
+        [(ngModel)]="username"
+        #usernameInput="ngModel"
+        placeholder=" "
+        autocomplete="username"
+      />
+      <label for="username">Username</label>
+      <div *ngIf="usernameInput.invalid && usernameInput.touched" class="error">
+        <small>Username is required.</small>
+      </div>
+    </div>
+
+    <div class="input-group" [ngClass]="{'error': passwordInput.invalid && passwordInput.touched}">
+      <input
+        type="password"
+        id="password"
+        name="password"
+        required
+        [(ngModel)]="password"
+        #passwordInput="ngModel"
+        placeholder=" "
+        autocomplete="current-password"
+      />
+      <label for="password">Password</label>
+      <div *ngIf="passwordInput.invalid && passwordInput.touched" class="error">
+        <small>Password is required.</small>
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="loginForm.invalid">Login</button>
+
+    <div *ngIf="loginError" class="error" style="margin-top: 1rem;">
+      <small>{{ loginError }}</small>
+    </div>
+  </form>
+</div>

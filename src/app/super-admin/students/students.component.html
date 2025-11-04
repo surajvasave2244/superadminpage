@@ -1,0 +1,151 @@
+<div class="dashboard-wrapper">
+  <section class="content">
+    <!-- Header -->
+    <div class="content-header">
+      <h2>Students</h2>
+      <div class="controls">
+        <input
+          type="search"
+          placeholder="Search students..."
+          [(ngModel)]="searchTerm"
+          class="search-input"
+          aria-label="Search students"
+        />
+        <button class="btn-add" (click)="openStudentForm()">
+          Add Student
+        </button>
+      </div>
+    </div>
+
+    <!-- Students Table -->
+    <table class="users-table" aria-label="Students list">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Student Name</th>
+          <th>School Name</th>
+          <th>Location</th>
+          <th>Class</th>
+          <th>Remark</th>
+          <th class="actions-col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let student of filteredStudents">
+          <td>{{ student.id }}</td>
+          <td>{{ student.studentName }}</td>
+          <td>{{ student.schoolName }}</td>
+          <td>{{ student.location }}</td>
+          <td>{{ student.class }}</td>
+          <td>{{ student.remark }}</td>
+          <td class="actions-col">
+            <button
+              class="btn-icon edit-btn"
+              (click)="openStudentForm(student)"
+              title="Edit student"
+            >
+              ✏️
+            </button>
+            <button
+              class="btn-icon delete-btn"
+              (click)="deleteStudent(student.id)"
+              title="Delete student"
+            >
+              🗑️
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="filteredStudents.length === 0">
+          <td colspan="7" class="no-data">No students found.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Modal Student Form -->
+    <div
+      class="modal-overlay"
+      *ngIf="showStudentForm"
+      (click)="closeStudentForm()"
+    >
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <h3>{{ editStudentId === null ? 'Add Student' : 'Edit Student' }}</h3>
+        <form
+          (ngSubmit)="editStudentId === null ? addStudent() : updateStudent()"
+          novalidate
+        >
+          <div class="form-group">
+            <label for="studentName">Student Name</label>
+            <input
+              id="studentName"
+              name="studentName"
+              type="text"
+              [(ngModel)]="newStudent.studentName"
+              placeholder="Enter student name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="schoolName">School Name</label>
+            <input
+              id="schoolName"
+              name="schoolName"
+              type="text"
+              [(ngModel)]="newStudent.schoolName"
+              placeholder="Enter school name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="location">Location</label>
+            <input
+              id="location"
+              name="location"
+              type="text"
+              [(ngModel)]="newStudent.location"
+              placeholder="Enter location"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="class">Class</label>
+            <input
+              id="class"
+              name="class"
+              type="text"
+              [(ngModel)]="newStudent.class"
+              placeholder="Enter class"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="remark">Remark</label>
+            <input
+              id="remark"
+              name="remark"
+              type="text"
+              [(ngModel)]="newStudent.remark"
+              placeholder="Enter remark (optional)"
+            />
+          </div>
+
+          <div class="form-buttons">
+            <button type="submit" class="btn-submit">
+              {{ editStudentId === null ? 'Add Student' : 'Update Student' }}
+            </button>
+            <button
+              type="button"
+              class="btn-cancel"
+              (click)="closeStudentForm()"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>

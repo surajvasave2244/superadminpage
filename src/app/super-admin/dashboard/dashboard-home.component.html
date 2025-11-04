@@ -1,0 +1,145 @@
+<div class="dashboard-overview">
+  <!-- Search Bar / Quick Actions -->
+  <div class="search-actions">
+    <input type="text" placeholder="Search users, schools, reports..." />
+    <button class="quick-add" (click)="openPopup('user')">+ Add User</button>
+    <button class="quick-add" (click)="openPopup('school')">+ Add School</button>
+    <button class="quick-add" (click)="openPopup('report')">+ Add Report</button>
+  </div>
+
+  <!-- Stats Row -->
+  <div class="stats-row">
+    <div class="stat-card" *ngFor="let stat of stats" [style.borderTopColor]="stat.color">
+      <i class="fa" [ngClass]="stat.icon" [style.color]="stat.color"></i>
+      <h3>{{ stat.title }}</h3>
+      <p>{{ stat.count }}</p>
+    </div>
+  </div>
+
+  <!-- Charts & Logs -->
+  <div class="charts-logs-container">
+    <div class="chart-card">
+      <h3>User Role Distribution</h3>
+      <canvas id="userRoleChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+      <h3>Performance Chart</h3>
+      <canvas id="performanceChart"></canvas>
+    </div>
+
+    <div class="log-card">
+      <h3>Recent Activities</h3>
+      <ul>
+        <li *ngFor="let activity of recentActivities">
+          <strong>{{ activity.user }}</strong> {{ activity.action }} ({{ activity.time }})
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Calendar & Resource Overview -->
+  <div class="calendar-news-container">
+    <section class="calendar">
+      <header class="calendar-header">
+        <button (click)="prevMonth()">&#8592;</button>
+        <div class="month-year">{{ monthNames[currentMonth] }} {{ currentYear }}</div>
+        <button (click)="nextMonth()">&#8594;</button>
+      </header>
+
+      <div class="days-row">
+        <div class="day-name" *ngFor="let day of daysOfWeek">{{ day }}</div>
+      </div>
+
+      <div class="dates-grid">
+        <div
+          *ngFor="let day of calendarDays"
+          class="date-cell"
+          [class.not-current-month]="!isCurrentMonth(day)"
+          [class.today]="isToday(day)"
+          [class.event-day]="isEventDay(day)"
+          [attr.title]="isEventDay(day) ? getEventName(day) : ''"
+        >
+          {{ day.date }}
+          <span *ngIf="isEventDay(day)" class="event-label">{{ getEventName(day) }}</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar-news">
+      <h3>Resource Overview</h3>
+      <ul>
+        <li>Books Distributed: 350</li>
+        <li>Staff Vacancies: 5</li>
+        <li>Laboratories: 12</li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Feedback -->
+  <div class="feedback-box">
+    <h3>Feedback Box</h3>
+    <ul>
+      <li *ngFor="let feedback of feedbacks">
+        <strong>{{ feedback.user }}:</strong> {{ feedback.comment }}
+      </li>
+    </ul>
+  </div>
+
+  <!-- Popup Modal -->
+  <div class="popup-overlay" *ngIf="activePopup">
+    <div class="popup-form">
+      <h2 *ngIf="activePopup === 'user'">Add User</h2>
+      <h2 *ngIf="activePopup === 'school'">Add School</h2>
+      <h2 *ngIf="activePopup === 'report'">Add Report</h2>
+
+      <form (ngSubmit)="submitForm()">
+        <!-- User -->
+        <ng-container *ngIf="activePopup === 'user'">
+          <label>Name</label>
+          <input type="text" [(ngModel)]="userForm.name" name="userName" required />
+
+          <label>Email</label>
+          <input type="email" [(ngModel)]="userForm.email" name="userEmail" required />
+
+          <label>Role</label>
+          <select [(ngModel)]="userForm.role" name="userRole" required>
+            <option value="">Select Role</option>
+            <option value="Admin">Admin</option>
+            <option value="Teacher">Teacher</option>
+            <option value="Student">Student</option>
+          </select>
+        </ng-container>
+
+        <!-- School -->
+        <ng-container *ngIf="activePopup === 'school'">
+          <label>School Name</label>
+          <input type="text" [(ngModel)]="schoolForm.name" name="schoolName" required />
+
+          <label>Location</label>
+          <input type="text" [(ngModel)]="schoolForm.location" name="location" required />
+
+          <label>Principal</label>
+          <input type="text" [(ngModel)]="schoolForm.principal" name="principal" required />
+        </ng-container>
+
+        <!-- Report -->
+        <ng-container *ngIf="activePopup === 'report'">
+          <label>Report Title</label>
+          <input type="text" [(ngModel)]="reportForm.title" name="title" required />
+
+          <label>Description</label>
+          <textarea [(ngModel)]="reportForm.description" name="description" required></textarea>
+
+          <label>Date</label>
+          <input type="date" [(ngModel)]="reportForm.date" name="date" required />
+        </ng-container>
+
+        <div class="popup-actions">
+          <button type="submit">Submit</button>
+          <button type="button" (click)="closePopup()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
