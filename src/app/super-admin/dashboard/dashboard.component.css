@@ -1,105 +1,106 @@
-/* Layout */
+/* Reset some defaults */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Light/Dark theme background */  
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden; /* prevent horizontal scroll */
+}
+
+body {
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+/* Dark theme */
+body.dark-theme {
+  background-color: #1e1e2f;
+  color: #e0e0e0;
+}
+
+/* Dashboard container */
 .dashboard-container {
   display: flex;
   height: 100vh;
-  font-family: 'Segoe UI', Arial, sans-serif;
-  overflow: hidden;
+  width: 100%;
+  overflow: visible; /* keep vertical scroll */
 }
 
 /* Sidebar */
 .sidebar {
-  width: 250px;
-  background-color: #1e2a42;
+  flex: 0 0 250px; /* fixed width */
+  background-color: #2f3b52;
   color: #fff;
   display: flex;
   flex-direction: column;
-  padding: 1rem;
   justify-content: space-between;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #2f3e5c transparent;
+  min-height: 100vh;
 }
 
-.sidebar::-webkit-scrollbar {
-  width: 6px;
+.sidebar-header {
+  text-align: center;
+  padding: 20px 10px;
 }
 
-.sidebar::-webkit-scrollbar-thumb {
-  background-color: #2f3e5c;
-  border-radius: 3px;
+.sidebar-logo {
+  width: 90px;
+  margin-bottom: 10px;
 }
 
 .menu {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
 }
 
 .menu-item {
-  background: none;
-  border: none;
-  color: #bbb;
-  text-align: left;
-  padding: 10px 15px;
-  font-size: 1rem;
-  cursor: pointer;
-  border-radius: 6px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  transition: background-color 0.3s ease, color 0.3s ease;
-  position: relative;
-  user-select: none;
+  padding: 12px 20px;
+  text-decoration: none;
+  color: #cfd8dc;
+  font-size: 14px;
+  transition: background 0.3s, color 0.3s;
+  cursor: pointer;
 }
 
 .menu-item i {
-  width: 20px;
-  text-align: center;
-  font-size: 1.1rem;
+  margin-right: 10px;
 }
 
-.menu-item:hover,
-.menu-item.active {
-  background-color: #2f3e5c;
+.menu-item.active,
+.menu-item:hover {
+  background-color: #1c253b;
   color: #fff;
-  font-weight: 600;
 }
 
-.menu-item.active::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 10%;
-  bottom: 10%;
-  width: 4px;
-  background-color: #4fc3f7;
-  border-radius: 2px;
-}
-
-/* Logout */
 .logout-btn {
-  background-color: #e53e3e;
+  width: 90%;
+  margin: 20px auto;
+  padding: 10px 0;
+  background-color: #ff4d4f;
+  color: #fff;
   border: none;
-  padding: 10px;
-  border-radius: 6px;
-  color: white;
-  font-weight: bold;
+  border-radius: 5px;
   cursor: pointer;
-  transition: background-color 0.3s ease;
-  user-select: none;
+  font-weight: bold;
 }
 
 .logout-btn:hover {
-  background-color: #c53030;
+  background-color: #e04344;
 }
 
 /* Main content */
 .main-content {
-  flex-grow: 1;
+  flex: 1;
   display: flex;
   flex-direction: column;
-  background-color: #f7f8fa;
-  overflow: hidden;
+  min-width: 0; /* prevent horizontal overflow */
 }
 
 /* Topbar */
@@ -107,162 +108,227 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: white;
-  padding: 0 1.5rem;
-  height: 60px;
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
-  user-select: none;
+  padding: 10px 20px;
+  background-color: #fff;
+  border-bottom: 1px solid #ddd;
+  flex-shrink: 0;
+}
+
+body.dark-theme .topbar {
+  background-color: #2c2c3a;
+  border-color: #444;
 }
 
 .portal-title {
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: #1e2a42;
+  font-size: 20px;
+  font-weight: bold;
 }
 
+/* Center search */
+.topbar-center {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+  justify-content: center;
+}
+
+.search-input {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+body.dark-theme .search-input {
+  background-color: #3c3c4a;
+  color: #e0e0e0;
+  border-color: #555;
+}
+
+.search-btn {
+  padding: 6px 10px;
+  border: none;
+  background-color: #2f3b52;
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.search-btn:hover {
+  background-color: #1c253b;
+}
+
+/* Topbar right controls */
 .topbar-right {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 15px;
 }
 
-/* Notification */
+/* Theme toggle */
+.theme-toggle {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: #333;
+}
+
+body.dark-theme .theme-toggle {
+  color: #e0e0e0;
+}
+
+/* Notifications */
 .notification-wrapper {
   position: relative;
 }
 
 .notification-btn {
-  background: none;
-  border: none;
-  font-size: 1.25rem;
-  cursor: pointer;
-  color: #1e2a42;
   position: relative;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
 }
 
 .notif-count {
   position: absolute;
-  top: -6px;
-  right: -6px;
-  background-color: red;
+  top: -5px;
+  right: -5px;
+  background-color: #ff4d4f;
   color: #fff;
-  font-size: 0.7rem;
-  font-weight: bold;
-  width: 18px;
-  height: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 12px;
 }
 
 .notification-dropdown {
   position: absolute;
-  top: 32px;
   right: 0;
+  top: 30px;
   width: 250px;
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
-  padding: 12px;
-  z-index: 100;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  z-index: 1000;
+}
+
+body.dark-theme .notification-dropdown {
+  background-color: #2c2c3a;
+  border-color: #444;
 }
 
 .notification-dropdown h4 {
-  margin: 0 0 8px 0;
-  font-size: 1rem;
-  font-weight: bold;
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
 }
 
 .notification-dropdown ul {
   list-style: none;
-  padding: 0;
-  margin: 0;
   max-height: 200px;
   overflow-y: auto;
 }
 
 .notification-dropdown li {
-  padding: 6px 0;
+  padding: 8px 10px;
+  font-size: 14px;
   border-bottom: 1px solid #eee;
-  font-size: 0.9rem;
 }
 
-.notification-dropdown li:last-child {
-  border-bottom: none;
+body.dark-theme .notification-dropdown li {
+  border-color: #444;
 }
 
 /* Profile */
 .profile-wrapper {
   position: relative;
-  cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 5px;
+  cursor: pointer;
 }
 
 .profile-pic {
-  width: 40px;
-  height: 40px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid transparent;
-  transition: border-color 0.3s ease;
-}
-
-.profile-wrapper:hover .profile-pic {
-  border-color: #007bff;
-}
-
-.admin-name {
-  font-weight: 600;
-  color: #1e2a42;
 }
 
 .profile-dropdown {
   position: absolute;
-  top: 50px;
   right: 0;
-  background: white;
+  top: 35px;
+  background-color: #fff;
   border: 1px solid #ddd;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
-  border-radius: 6px;
+  border-radius: 5px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  z-index: 1000;
   display: flex;
   flex-direction: column;
-  width: 140px;
-  z-index: 10;
+}
+
+body.dark-theme .profile-dropdown {
+  background-color: #2c2c3a;
+  border-color: #444;
 }
 
 .profile-dropdown button {
-  background: none;
+  background: transparent;
   border: none;
-  padding: 10px;
-  width: 100%;
+  padding: 10px 15px;
   text-align: left;
   cursor: pointer;
-  font-weight: 600;
-  color: #1e2a42;
-  transition: background-color 0.2s ease;
+  font-size: 14px;
+  width: 100%;
+  color: inherit;
 }
 
 .profile-dropdown button:hover {
   background-color: #f0f0f0;
 }
 
-/* Content Area */
-.content-area {
-  padding: 1.5rem;
-  overflow-y: auto;
-  height: calc(100vh - 60px);
-  scrollbar-width: thin;
-  scrollbar-color: #ccc transparent;
+body.dark-theme .profile-dropdown button:hover {
+  background-color: #3c3c4a;
 }
 
+/* Content area */
+.content-area {
+  padding: 20px;
+  flex: 1;
+  overflow-y: auto; /* keep vertical scrolling */
+  min-width: 0; /* prevent horizontal overflow */
+}
+
+/* Chatbot button */
+.chatbot-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #2f3b52;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.chatbot-btn:hover {
+  background-color: #1c253b;
+}
+
+/* Scrollbar styling */
 .content-area::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
 }
 
 .content-area::-webkit-scrollbar-thumb {
-  background-color: #ccc;
-  border-radius: 3px;
+  background-color: #888;
+  border-radius: 4px;
+}
+
+body.dark-theme .content-area::-webkit-scrollbar-thumb {
+  background-color: #555;
 }

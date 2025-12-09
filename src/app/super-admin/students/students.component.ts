@@ -36,6 +36,46 @@ export class StudentsComponent {
       class: '9th',
       remark: 'Good',
     },
+    {
+      id: 3,
+      studentName: 'suraj vasave',
+      schoolName: 'MKD school',
+      location: 'Virar',
+      class:'10th',
+      remark: 'excellent'
+    },
+    {
+      id: 4,
+      studentName: 'vinod waghmare',
+      schoolName: 'YMG international school',
+      location: 'Borivali',
+      class:'12th',
+      remark: 'Good'
+    },
+    {
+      id: 5,
+      studentName: 'Atul tiwari',
+      schoolName: 'Nido international school',
+      location: 'Dadar',
+      class:'11th',
+      remark: 'Good'
+    },
+    {
+      id: 6,
+      studentName: 'sahil sah',
+      schoolName: 'Nido international school',
+      location: 'navi mumbai',
+      class:'9th',
+      remark: 'Excellent'
+    },
+    {
+      id: 7,
+      studentName: 'Himanshu Rajak',
+      schoolName: 'public high school',
+      location: 'Thane',
+      class:'10th',
+      remark: 'Good'
+    }
   ];
 
   newStudent: Partial<Student> = {

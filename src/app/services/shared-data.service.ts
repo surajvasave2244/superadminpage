@@ -12,66 +12,63 @@ export interface School {
   id: number;
   name: string;
   location: string;
+  principal?: string;
+}
+
+export interface Report {
+  id: number;
+  title: string;
+  description: string;
+  date: string;
 }
 
 @Injectable({ providedIn: 'root' })
 export class SharedDataService {
-  // Users BehaviorSubject
-  private usersSubject = new BehaviorSubject<User[]>([
-    { id: 1, name: 'Admin CSMT', email: 'csmt@admin.com', role: 'Takuka Admin' },
-    { id: 2, name: 'Admin Thane', email: 'thane@admin.com', role: 'Takuka Admin' },
-    { id: 101, name: 'CSMT School Admin 1', email: 'csmt1@school.com', role: 'School Admin' },
-    { id: 201, name: 'Thane School Admin 1', email: 'thane1@school.com', role: 'School Admin' },
-  ]);
+  private usersSubject = new BehaviorSubject<User[]>([]);
   users$ = this.usersSubject.asObservable();
 
-  // Schools BehaviorSubject
-  private schoolsSubject = new BehaviorSubject<School[]>([
-    { id: 1, name: 'Greenwood High School', location: 'CSMT' },
-    { id: 2, name: 'St. Xavier School', location: 'CSMT' },
-    { id: 3, name: 'Metro English Medium School', location: 'CSMT' },
-    { id: 4, name: 'Sunshine Public School', location: 'Thane' },
-    { id: 5, name: 'Thane International School', location: 'Thane' },
-  ]);
+  private schoolsSubject = new BehaviorSubject<School[]>([]);
   schools$ = this.schoolsSubject.asObservable();
 
-  // ===== Users Methods =====
+  private reportsSubject = new BehaviorSubject<Report[]>([]);
+  reports$ = this.reportsSubject.asObservable();
+
   getUsers(): User[] {
     return this.usersSubject.value;
   }
-
   addUser(user: User) {
-    const updated = [...this.usersSubject.value, user];
-    this.usersSubject.next(updated);
+    this.usersSubject.next([...this.usersSubject.value, user]);
   }
-
   updateUser(user: User) {
-    const updated = this.usersSubject.value.map(u => u.id === user.id ? user : u);
-    this.usersSubject.next(updated);
+    this.usersSubject.next(this.usersSubject.value.map(u => u.id === user.id ? user : u));
   }
-
   deleteUser(id: number) {
-    const updated = this.usersSubject.value.filter(u => u.id !== id);
-    this.usersSubject.next(updated);
+    this.usersSubject.next(this.usersSubject.value.filter(u => u.id !== id));
   }
 
-  // ===== Schools Methods =====
   getSchools(): School[] {
     return this.schoolsSubject.value;
   }
-
   addSchool(school: School) {
-    const updated = [...this.schoolsSubject.value, school];
-    this.schoolsSubject.next(updated);
+    this.schoolsSubject.next([...this.schoolsSubject.value, school]);
   }
-
   updateSchool(school: School) {
-    const updated = this.schoolsSubject.value.map(s => s.id === school.id ? school : s);
-    this.schoolsSubject.next(updated);
+    this.schoolsSubject.next(this.schoolsSubject.value.map(s => s.id === school.id ? school : s));
+  }
+  deleteSchool(id: number) {
+    this.schoolsSubject.next(this.schoolsSubject.value.filter(s => s.id !== id));
   }
 
-  deleteSchool(id: number) {
-    const updated = this.schoolsSubject.value.filter(s => s.id !== id);
-    this.schoolsSubject.next(updated);
+  getReports(): Report[] {
+    return this.reportsSubject.value;
+  }
+  addReport(report: Report) {
+    this.reportsSubject.next([...this.reportsSubject.value, report]);
+  }
+  updateReport(report: Report) {
+    this.reportsSubject.next(this.reportsSubject.value.map(r => r.id === report.id ? report : r));
+  }
+  deleteReport(id: number) {
+    this.reportsSubject.next(this.reportsSubject.value.filter(r => r.id !== id));
   }
 }

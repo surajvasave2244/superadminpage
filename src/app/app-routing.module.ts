@@ -1,11 +1,20 @@
-import { Routes } from '@angular/router';
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
 import { LoginComponent } from './auth/login/login.component';
-import { DashboardComponent } from './super-admin/dashboard/dashboard.component';
-import { ReportsComponent } from './super-admin/reports/reports.component';
 
-export const routes: Routes = [
+const routes: Routes = [
   { path: 'login', component: LoginComponent },
-  { path: 'dashboard', component: DashboardComponent },
-  { path: 'reports', component: ReportsComponent },
-  { path: '', redirectTo: 'login', pathMatch: 'full' }
+  {
+    path: 'super-admin',
+    loadChildren: () =>
+      import('./super-admin/super-admin.module').then(m => m.SuperAdminModule)
+  },
+  { path: '', redirectTo: 'super-admin', pathMatch: 'full' },
+  { path: '**', redirectTo: 'super-admin' }
 ];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+export class AppRoutingModule {}

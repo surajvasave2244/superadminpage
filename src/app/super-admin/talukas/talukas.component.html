@@ -1,0 +1,36 @@
+<div class="container">
+  <h2>Talukas Management</h2>
+
+  <div class="search-add">
+    <input
+      type="text"
+      placeholder="Search taluka or district..."
+      [(ngModel)]="searchTerm"
+    />
+    <button class="add-btn" (click)="addTaluka()">+ Add Taluka</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Taluka Name</th>
+        <th>Code</th>
+        <th>District</th>
+        <th>Total Schools</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of filteredTalukas()">
+        <td data-label="Taluka">{{ t.name }}</td>
+        <td data-label="Code">{{ t.code }}</td>
+        <td data-label="District">{{ t.district }}</td>
+        <td data-label="Schools">{{ t.totalSchools | number }}</td>
+        <td data-label="Actions" class="actions">
+          <button class="edit" (click)="editTaluka(t)">Edit</button>
+          <button class="delete" (click)="deleteTaluka(t)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,30 @@
+<div class="container">
+  <h2>Districts Management</h2>
+
+  <div class="search-add">
+    <input type="text" placeholder="Search district..." [(ngModel)]="searchTerm" />
+    <button class="add-btn" (click)="addDistrict()">+ Add District</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>District Name</th>
+        <th>Code</th>
+        <th>Total Schools</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let d of filteredDistricts()">
+        <td data-label="District">{{ d.name }}</td>
+        <td data-label="Code">{{ d.code }}</td>
+        <td data-label="Schools">{{ d.totalSchools | number }}</td>
+        <td data-label="Actions" class="actions">
+          <button class="edit" (click)="editDistrict(d)">Edit</button>
+          <button class="delete" (click)="deleteDistrict(d)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

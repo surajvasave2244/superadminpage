@@ -1,38 +1,53 @@
-<div class="report-container">
-  <h2 class="text-center">📊 Super Admin Reports Dashboard</h2>
+<div class="reports-container">
+  <h2>Reports & Analytics</h2>
 
-  <!-- Dropdown -->
-  <div class="dropdown-container">
-    <label for="reportSelect">Select Report:</label>
-    <select id="reportSelect" [(ngModel)]="selectedReport" (change)="selectReport(selectedReport)">
-      <option value="none" disabled selected>Select a report</option>
-      <option value="admissions">Student Admissions</option>
-      <option value="department">Department Distribution</option>
-      <option value="performance">Monthly Performance</option>
-      <option value="gender">Gender Ratio</option>
-      <option value="fees">Fees Collection</option>
+  <!-- Summary Cards -->
+  <div class="summary-cards">
+    <div class="card">
+      <h3>{{ summary.totalSchools }}</h3>
+      <p>Total Schools</p>
+    </div>
+    <div class="card">
+      <h3>{{ summary.totalStudents }}</h3>
+      <p>Total Students</p>
+    </div>
+    <div class="card">
+      <h3>{{ summary.totalTeachers }}</h3>
+      <p>Total Teachers</p>
+    </div>
+    <div class="card">
+      <h3>{{ summary.totalDistricts }}</h3>
+      <p>Total Districts</p>
+    </div>
+  </div>
+
+  <!-- Report Filter -->
+  <div class="filter-section">
+    <label for="reportType">Select Report:</label>
+    <select id="reportType" [(ngModel)]="selectedReport" (change)="onReportChange(selectedReport)">
+      <option value="students">Students</option>
+      <option value="schools">Schools</option>
+      <option value="teachers">Teachers</option>
     </select>
   </div>
 
-  <!-- Chart Display -->
-  <div class="chart-display" *ngIf="selectedReport !== 'none'">
-    <div class="chart-card">
-      <h3>{{ reports[selectedReport].title }}</h3>
-      <canvas
-        baseChart
-        [data]="reports[selectedReport].data"
-        [options]="chartOptions"
-        [type]="reports[selectedReport].type">
-      </canvas>
-    </div>
-
-    <!-- PDF Download Button -->
-    <div class="text-center mt-4">
-      <button class="btn-download" (click)="downloadPDF()">⬇️ Download Report as PDF</button>
-    </div>
-  </div>
-
-  <p class="text-center note" *ngIf="selectedReport === 'none'">
-    Please select a report type from the dropdown above to view details 📈
-  </p>
+  <!-- Data Table -->
+  <table class="report-table">
+    <thead>
+      <tr>
+        <th>District</th>
+        <th *ngIf="selectedReport === 'students'">Students</th>
+        <th *ngIf="selectedReport === 'schools'">Schools</th>
+        <th *ngIf="selectedReport === 'teachers'">Teachers</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of reportData">
+        <td>{{ item.name }}</td>
+        <td *ngIf="selectedReport === 'students'">{{ item.students }}</td>
+        <td *ngIf="selectedReport === 'schools'">{{ item.schools }}</td>
+        <td *ngIf="selectedReport === 'teachers'">{{ item.teachers }}</td>
+      </tr>
+    </tbody>
+  </table>
 </div>

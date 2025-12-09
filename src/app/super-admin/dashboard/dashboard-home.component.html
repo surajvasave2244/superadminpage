@@ -1,13 +1,17 @@
 <div class="dashboard-overview">
-  <!-- Search Bar / Quick Actions -->
+
+  <!-- 🔍 Search & Quick Actions -->
   <div class="search-actions">
-    <input type="text" placeholder="Search users, schools, reports..." />
-    <button class="quick-add" (click)="openPopup('user')">+ Add User</button>
-    <button class="quick-add" (click)="openPopup('school')">+ Add School</button>
-    <button class="quick-add" (click)="openPopup('report')">+ Add Report</button>
+    <input type="text" placeholder="Search users, schools, reports…" />
+    <div class="quick-buttons">
+      <button class="quick-add user" (click)="openPopup('user')">+ Add User</button>
+      <button class="quick-add school" (click)="openPopup('school')">+ Add School</button>
+      <button class="quick-add student" (click)="openPopup('student')">+ Add Student</button>
+      <button class="quick-add report" (click)="openPopup('report')">+ Add Report</button>
+    </div>
   </div>
 
-  <!-- Stats Row -->
+  <!-- 📊 Stats Row -->
   <div class="stats-row">
     <div class="stat-card" *ngFor="let stat of stats" [style.borderTopColor]="stat.color">
       <i class="fa" [ngClass]="stat.icon" [style.color]="stat.color"></i>
@@ -16,18 +20,16 @@
     </div>
   </div>
 
-  <!-- Charts & Logs -->
+  <!-- 📈 Charts & Logs -->
   <div class="charts-logs-container">
     <div class="chart-card">
       <h3>User Role Distribution</h3>
       <canvas id="userRoleChart"></canvas>
     </div>
-
     <div class="chart-card">
       <h3>Performance Chart</h3>
       <canvas id="performanceChart"></canvas>
     </div>
-
     <div class="log-card">
       <h3>Recent Activities</h3>
       <ul>
@@ -38,28 +40,24 @@
     </div>
   </div>
 
-  <!-- Calendar & Resource Overview -->
+  <!-- 🗓️ Calendar & Resources -->
   <div class="calendar-news-container">
     <section class="calendar">
       <header class="calendar-header">
-        <button (click)="prevMonth()">&#8592;</button>
+        <button (click)="prevMonth()">←</button>
         <div class="month-year">{{ monthNames[currentMonth] }} {{ currentYear }}</div>
-        <button (click)="nextMonth()">&#8594;</button>
+        <button (click)="nextMonth()">→</button>
       </header>
-
       <div class="days-row">
         <div class="day-name" *ngFor="let day of daysOfWeek">{{ day }}</div>
       </div>
-
       <div class="dates-grid">
-        <div
-          *ngFor="let day of calendarDays"
-          class="date-cell"
-          [class.not-current-month]="!isCurrentMonth(day)"
-          [class.today]="isToday(day)"
-          [class.event-day]="isEventDay(day)"
-          [attr.title]="isEventDay(day) ? getEventName(day) : ''"
-        >
+        <div *ngFor="let day of calendarDays"
+             class="date-cell"
+             [class.not-current-month]="!isCurrentMonth(day)"
+             [class.today]="isToday(day)"
+             [class.event-day]="isEventDay(day)"
+             [attr.title]="isEventDay(day) ? getEventName(day) : ''">
           {{ day.date }}
           <span *ngIf="isEventDay(day)" class="event-label">{{ getEventName(day) }}</span>
         </div>
@@ -76,63 +74,68 @@
     </aside>
   </div>
 
-  <!-- Feedback -->
+  <!-- 💬 Feedback Box -->
   <div class="feedback-box">
     <h3>Feedback Box</h3>
     <ul>
-      <li *ngFor="let feedback of feedbacks">
-        <strong>{{ feedback.user }}:</strong> {{ feedback.comment }}
+      <li *ngFor="let fb of feedbacks">
+        <strong>{{ fb.user }}:</strong> {{ fb.comment }}
       </li>
     </ul>
   </div>
 
-  <!-- Popup Modal -->
-  <div class="popup-overlay" *ngIf="activePopup">
-    <div class="popup-form">
-      <h2 *ngIf="activePopup === 'user'">Add User</h2>
-      <h2 *ngIf="activePopup === 'school'">Add School</h2>
-      <h2 *ngIf="activePopup === 'report'">Add Report</h2>
+  <!-- 🧩 Popup Modal -->
+  <div class="popup-overlay" *ngIf="activePopup" (click)="closePopup()">
+    <div class="popup-form" (click)="$event.stopPropagation()">
+      <h2 *ngIf="activePopup==='user'">Add User</h2>
+      <h2 *ngIf="activePopup==='school'">Add School</h2>
+      <h2 *ngIf="activePopup==='student'">Add Student</h2>
+      <h2 *ngIf="activePopup==='report'">Add Report</h2>
 
       <form (ngSubmit)="submitForm()">
-        <!-- User -->
-        <ng-container *ngIf="activePopup === 'user'">
+        <!-- 👤 User Form -->
+        <ng-container *ngIf="activePopup==='user'">
           <label>Name</label>
           <input type="text" [(ngModel)]="userForm.name" name="userName" required />
-
           <label>Email</label>
           <input type="email" [(ngModel)]="userForm.email" name="userEmail" required />
-
           <label>Role</label>
           <select [(ngModel)]="userForm.role" name="userRole" required>
             <option value="">Select Role</option>
-            <option value="Admin">Admin</option>
-            <option value="Teacher">Teacher</option>
-            <option value="Student">Student</option>
+            <option value="Takuka Admin">Takuka Admin</option>
+            <option value="School Admin">School Admin</option>
+            <option value="Other">Other</option>
           </select>
         </ng-container>
 
-        <!-- School -->
-        <ng-container *ngIf="activePopup === 'school'">
+        <!-- 🏫 School Form -->
+        <ng-container *ngIf="activePopup==='school'">
           <label>School Name</label>
           <input type="text" [(ngModel)]="schoolForm.name" name="schoolName" required />
-
           <label>Location</label>
           <input type="text" [(ngModel)]="schoolForm.location" name="location" required />
-
           <label>Principal</label>
           <input type="text" [(ngModel)]="schoolForm.principal" name="principal" required />
         </ng-container>
 
-        <!-- Report -->
-        <ng-container *ngIf="activePopup === 'report'">
+        <!-- 🎓 Student Form -->
+        <ng-container *ngIf="activePopup==='student'">
+          <label>Student Name</label>
+          <input type="text" [(ngModel)]="studentForm.name" name="studentName" required />
+          <label>School Name</label>
+          <input type="text" [(ngModel)]="studentForm.school" name="studentSchool" required />
+          <label>Grade</label>
+          <input type="text" [(ngModel)]="studentForm.grade" name="studentGrade" required />
+        </ng-container>
+
+        <!-- 📝 Report Form -->
+        <ng-container *ngIf="activePopup==='report'">
           <label>Report Title</label>
-          <input type="text" [(ngModel)]="reportForm.title" name="title" required />
-
+          <input type="text" [(ngModel)]="reportForm.title" name="reportTitle" required />
           <label>Description</label>
-          <textarea [(ngModel)]="reportForm.description" name="description" required></textarea>
-
+          <textarea [(ngModel)]="reportForm.description" name="reportDesc" required></textarea>
           <label>Date</label>
-          <input type="date" [(ngModel)]="reportForm.date" name="date" required />
+          <input type="date" [(ngModel)]="reportForm.date" name="reportDate" required />
         </ng-container>
 
         <div class="popup-actions">
@@ -140,6 +143,42 @@
           <button type="button" (click)="closePopup()">Cancel</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- 🤖 Chatbot -->
+  <div class="chatbot-toggle" (click)="toggleChatbot()" aria-label="Chat Support">
+    <img src="./assets/chatboatlogo.png" alt="EduBot Logo">
+  </div>
+
+  <div class="chatbot-window" *ngIf="chatbotOpen">
+    <div class="chatbot-header">
+      Chat Support
+      <div>
+        <button class="clear-chat" (click)="clearChat()">Clear</button>
+        <button class="chatbot-close" (click)="toggleChatbot()">×</button>
+      </div>
+    </div>
+
+    <div class="chatbot-body">
+      <div class="messages" #messageContainer>
+        <div *ngFor="let msg of messages">
+          <div [ngClass]="msg.sender === 'user' ? 'msg user' : 'msg bot'">
+            {{ msg.text }}
+          </div>
+        </div>
+        <div *ngIf="botTyping" class="msg bot typing">EduBot is typing...</div>
+      </div>
+
+      <div class="chatbot-input">
+        <input
+          type="text"
+          [(ngModel)]="userInput"
+          (keydown.enter)="sendMessage()"
+          placeholder="Type your message…"
+        />
+        <button (click)="sendMessage()">Send</button>
+      </div>
     </div>
   </div>
 </div>

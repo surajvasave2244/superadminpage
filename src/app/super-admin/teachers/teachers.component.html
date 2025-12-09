@@ -1,0 +1,36 @@
+<div class="container">
+  <h2>Teachers Management</h2>
+
+  <div class="search-add">
+    <input
+      type="text"
+      placeholder="Search teacher, subject, or school..."
+      [(ngModel)]="searchTerm"
+    />
+    <button class="add-btn" (click)="addTeacher()">+ Add Teacher</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Teacher Name</th>
+        <th>Subject</th>
+        <th>School</th>
+        <th>Experience (Years)</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of filteredTeachers()">
+        <td data-label="Name">{{ t.name }}</td>
+        <td data-label="Subject">{{ t.subject }}</td>
+        <td data-label="School">{{ t.school }}</td>
+        <td data-label="Experience">{{ t.experience }}</td>
+        <td data-label="Actions" class="actions">
+          <button class="edit" (click)="editTeacher(t)">Edit</button>
+          <button class="delete" (click)="deleteTeacher(t)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
